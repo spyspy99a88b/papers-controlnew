@@ -1,0 +1,22 @@
+# Heavy generated MATLAB simulation outputs; keep scripts, omit bulky result dumps.
+*.mat
+*.npz
+*.slxc
+slprj/
+05_Hierarchical_ETQC_USV_Formation/simulation/**/sim_results/
+05_Hierarchical_ETQC_USV_Formation/simulation/**/results/
+05_Hierarchical_ETQC_USV_Formation/simulation/**/figures_*/
+
+# LaTeX build outputs.
+05_Hierarchical_ETQC_USV_Formation/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot

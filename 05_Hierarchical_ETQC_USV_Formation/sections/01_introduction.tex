@@ -1,0 +1,18 @@
+\section{Introduction}
+
+\IEEEPARstart{M}{ulti-USV} formation control is a key enabling technology for cooperative ocean observation, environmental monitoring, harbor patrol, and maritime search missions. In these applications, unmanned surface vehicles must track a common reference or a moving leader while preserving prescribed spatial offsets. Unlike fully actuated mobile robots, practical USVs are often underactuated: the surge and yaw channels are actuated, whereas the sway motion is only indirectly controlled through hydrodynamic coupling. The control problem is further complicated by wind, wave, and current disturbances, model uncertainties, limited communication bandwidth, packet dropouts, and non-negligible transmission delays.
+
+Existing event-triggered USV formation methods reduce communication burden by avoiding continuous state exchange, and quantized-control designs address finite-rate information transmission. However, many designs still rely on idealized network assumptions, such as delay-free neighbor data, reliable packets, or communication conditions that are not explicitly coupled to the formation-error bound. In parallel, networked nonlinear-control theory has developed periodic event-triggered quantized control mechanisms for systems with packet losses and large delays, but these mechanisms have not yet been fully embedded into underactuated USV formation tracking with marine disturbances and distributed nonlinear control constraints.
+
+This paper is motivated by the gap between ideal-communication USV formation control and practical marine communication environments. The central idea is to retain the hierarchical architecture of formation coordination and local control, while explicitly inserting quantization, packet losses, transmission delays, and latest-successful-packet reconstruction into the distributed formation protocol.
+
+The main contributions intended in this manuscript are summarized as follows.
+
+\begin{itemize}
+    \item A hierarchical event-triggered formation-control architecture is developed for underactuated USVs under quantized, delayed, and lossy communication. The coordination layer reduces inter-USV communication, while the control layer reduces local input-update burden.
+    \item A packet-loss-and-delay-resilient quantized communication mechanism is incorporated into the distributed formation protocol. Each USV computes its formation error from the latest successfully received quantized neighbor information, without requiring delay-free acknowledgements.
+    \item An observer-assisted robust nonlinear controller is constructed for underactuated USV dynamics. The disturbance estimate is embedded into the surge and yaw channels to compensate for unknown ocean disturbances, model uncertainties, and network-induced perturbations.
+    \item A Lyapunov-based analysis is planned to relate the ultimate formation-error bound explicitly to quantization density, triggering thresholds, maximum transmission delay, bounded packet-loss length, and disturbance-estimation error. Periodic event checking excludes Zeno behavior directly.
+\end{itemize}
+
+The rest of this paper is organized as follows. Section~\ref{sec:related-work} reviews closely related results. Section~\ref{sec:problem} formulates the USV dynamics, graph model, communication assumptions, and control objective. Section~\ref{sec:communication} presents the hierarchical quantized event-triggered communication mechanism. Section~\ref{sec:controller} develops the observer-assisted robust controller. Section~\ref{sec:stability} gives the stability analysis. Section~\ref{sec:simulation} describes the simulation design and comparison studies. Section~\ref{sec:conclusion} concludes the paper.

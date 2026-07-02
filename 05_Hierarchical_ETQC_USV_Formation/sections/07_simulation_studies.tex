@@ -1,0 +1,113 @@
+\section{Simulation Studies}
+\label{sec:simulation}
+
+The simulation section should be designed to validate every claimed contribution: formation tracking, communication savings, robustness to packet losses and delays, observer-based disturbance rejection, and parameter sensitivity.
+
+\subsection{Simulation Setup}
+
+The baseline scenario uses one virtual leader and four follower USVs. The desired formation offsets are
+\begin{align}
+    \Delta_1&=[0,0,0]\trans, &
+    \Delta_2&=[-8,4,0]\trans,\\
+    \Delta_3&=[-8,-4,0]\trans, &
+    \Delta_4&=[-16,0,0]\trans.
+\end{align}
+The directed topology is selected as
+\begin{equation}
+    0\to 1,\quad 1\to 2,\quad 1\to 3,\quad 2\to 4,\quad 3\to 4.
+\end{equation}
+
+The main leader trajectory is an S-shaped cruising path:
+\begin{align}
+    x_0(t)&=0.2t,\\
+    y_0(t)&=10\sin(0.02t),\\
+    \psi_0(t)&=\operatorname{atan2}(\dot y_0(t),\dot x_0(t)).
+\end{align}
+A circular trajectory can be used as a supplementary scenario:
+\begin{align}
+    x_0(t)&=30\sin(0.02t),\\
+    y_0(t)&=30\cos(0.02t).
+\end{align}
+
+\subsection{Network and Quantization Settings}
+
+The main network setting uses a packet-loss probability $p_{\mathrm{loss}}=0.15$, maximum delay $\bar{\tau}=0.5$ s, and maximum consecutive packet losses $\bar N_{\mathrm{loss}}=3$. Sensitivity tests should include
+\begin{equation}
+    p_{\mathrm{loss}}\in\{0,0.05,0.15,0.30\},\quad
+    \bar{\tau}\in\{0.1,0.5,1.0\}\ \mathrm{s}.
+\end{equation}
+
+For the first implementation, use a uniform quantizer
+\begin{equation}
+    q(x)=\Delta \operatorname{round}(x/\Delta),
+\end{equation}
+with position step $\Delta_p\in\{0.05,0.1\}$ m, heading step $\Delta_{\psi}\in\{0.5,1\}$ deg, and velocity step $\Delta_v=0.02$ m/s.
+
+\subsection{Disturbance Model}
+
+The disturbance can be chosen as
+\begin{align}
+    d_{u,i}(t)&=1.5\sin(0.05t+i)+0.5\sin(0.2t)+0.3,\\
+    d_{v,i}(t)&=1.2\cos(0.04t+i)+0.4\sin(0.15t),\\
+    d_{r,i}(t)&=0.5\sin(0.08t+i)+0.2\cos(0.3t).
+\end{align}
+Model uncertainty can be injected through perturbations of the nominal inertia and damping matrices.
+
+\subsection{Comparison Methods}
+
+\begin{table*}[!t]
+\centering
+\caption{Planned comparison methods}
+\label{tab:comparison-methods}
+\begin{tabular}{p{0.16\textwidth}p{0.62\textwidth}p{0.15\textwidth}}
+\toprule
+Method & Description & Purpose\\
+\midrule
+M1 & Proposed quantized hierarchical event-triggered controller with packet-loss/delay handling and ESO/DOB compensation & Main method\\
+M2 & Periodic communication with the same robust controller & Communication-saving baseline\\
+M3 & Event-triggered controller without packet-loss/delay compensation & Network-robustness ablation\\
+M4 & Quantized event-triggered controller without ESO/DOB & Disturbance-rejection ablation\\
+M5 & Existing quantized USV formation baseline without large-delay/loss treatment & Literature baseline\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Evaluation Metrics}
+
+Use the following metrics:
+\begin{align}
+    E_{\mathrm{RMS}}
+    &=\sqrt{\frac{1}{NT}\sum_{i=1}^{N}\int_{0}^{T}\norm{e_i(t)}^2dt},\\
+    E_{\max}
+    &=\max_{i,t}\norm{e_i(t)},\\
+    E_{\mathrm{ss}}
+    &=\frac{1}{N}\sum_{i=1}^{N}\frac{1}{50}\int_{T-50}^{T}\norm{e_i(t)}dt,\\
+    \mathrm{CSR}
+    &=1-\frac{N_{\mathrm{triggered}}}{N_{\mathrm{periodic}}},\\
+    J_{\tau}
+    &=\sum_{i=1}^{N}\int_{0}^{T}(\tau_{u,i}^2+\tau_{r,i}^2)dt.
+\end{align}
+
+\subsection{Figure Plan}
+
+\begin{figure}[!t]
+\centering
+\fbox{\begin{minipage}[c][1.0in][c]{0.92\linewidth}
+\centering
+Placeholder for formation trajectories with initial positions, desired offsets, leader path, and time snapshots.
+\end{minipage}}
+\caption{Formation tracking trajectories under quantized, delayed, and lossy communication.}
+\label{fig:trajectories}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\fbox{\begin{minipage}[c][1.0in][c]{0.92\linewidth}
+\centering
+Placeholder for event-triggering raster plot and communication-count bar chart.
+\end{minipage}}
+\caption{Event-triggering instants and communication savings.}
+\label{fig:event-raster}
+\end{figure}
+
+The final paper should include at least the following figures: architecture diagram, formation trajectories, formation-error curves, control inputs, event-triggering raster plot, communication-count comparison, packet-loss and delay traces, disturbance-estimation performance, and a robustness heat map over $p_{\mathrm{loss}}$ and $\bar{\tau}$.

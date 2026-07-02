@@ -1,0 +1,76 @@
+\section{Hierarchical Quantized Event-Triggered Communication}
+\label{sec:communication}
+
+\subsection{Architecture}
+
+The proposed architecture has two event-triggered layers.
+
+\begin{itemize}
+    \item \textit{Coordination layer:} each USV periodically checks whether its formation-related state should be transmitted to neighbors. Once triggered, the transmitted signal is quantized before entering the communication network.
+    \item \textit{Control layer:} each USV updates its local control input only when a local event condition is met, reducing actuator-command updates and controller computation.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\fbox{\begin{minipage}[c][1.15in][c]{0.92\linewidth}
+\centering
+Placeholder for system architecture diagram: leader trajectory, coordination layer, quantizer, periodic event trigger, lossy/delayed network, cache, ESO/DOB, robust controller, USV dynamics.
+\end{minipage}}
+\caption{Hierarchical event-triggered robust formation-control architecture under quantized, delayed, and lossy communication.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Periodic Event-Triggered Transmission}
+
+Let the event-checking instants be $t_\ell=\ell h$, where $h>0$ is the checking period. For USV $i$, let $s_i(t_\ell)$ denote the signal selected for coordination-layer transmission. It may contain $\eta_i$, $\nu_i$, $\bar e_i$, or a virtual control signal depending on the final controller implementation.
+
+The coordination-layer event condition is defined as
+\begin{equation}
+    \norm{s_i(t_\ell)-s_i(t_{k_i}^{\mathrm{last}})}^2
+    \geq
+    \sigma_i\norm{s_i(t_\ell)}^2+\epsilon_i e^{-\lambda_i t_\ell},
+    \label{eq:coordination-trigger}
+\end{equation}
+where $t_{k_i}^{\mathrm{last}}$ is the last triggering instant, $\sigma_i\in(0,1)$ is the relative threshold, and $\epsilon_i,\lambda_i>0$ shape the decaying absolute threshold.
+
+When \eqref{eq:coordination-trigger} is satisfied, USV $i$ sends
+\begin{equation}
+    q_{\mu_i}(s_i)=\mu_i q(s_i/\mu_i),
+    \label{eq:dynamic-quantizer}
+\end{equation}
+where $q(\cdot)$ is the base quantizer and $\mu_i$ is the dynamic or fixed quantization scaling factor.
+
+\subsection{Packet-Loss-and-Delay-Resilient Receiver Update}
+
+For the packet triggered at $t_k^j$, follower $i$ receives the packet at $t_k^j+\tau_k^j$ only if $\gamma_k^j=1$. The receiver-side cache for neighbor $j$ is updated as
+\begin{equation}
+    \bar{\eta}_{j,i}(t)=
+    \begin{cases}
+    q_{\mu_j}\!\left(\eta_j(t_k^j)\right), & \gamma_k^j=1,\; t\geq t_k^j+\tau_k^j,\\
+    \bar{\eta}_{j,i}(t^-), & \gamma_k^j=0 \ \text{or no new arrival}.
+    \end{cases}
+    \label{eq:receiver-cache}
+\end{equation}
+The same cache rule applies to velocity, virtual control, or other transmitted formation-related signals if they are included in $s_i$.
+
+\begin{remark}
+The first version of the manuscript uses a zero-order hold cache because it is simple, implementable, and Lyapunov-friendly. A predictor-based cache can be introduced later as an extension if simulation results show excessive conservatism under large delays.
+\end{remark}
+
+\subsection{Network-Induced Error Decomposition}
+
+Define the neighbor-state reconstruction error
+\begin{equation}
+    \tilde{\eta}_{j,i}(t)=\eta_j(t)-\bar{\eta}_{j,i}(t).
+\end{equation}
+It can be decomposed into delay, quantization, and dropout-hold components:
+\begin{align}
+    \tilde{\eta}_{j,i}(t)
+    &=
+    \underbrace{\eta_j(t)-\eta_j(t_k^j)}_{\text{delay and sampling error}}
+    +\underbrace{\eta_j(t_k^j)-q_{\mu_j}(\eta_j(t_k^j))}_{\text{quantization error}} \nonumber\\
+    &\quad
+    +\underbrace{q_{\mu_j}(\eta_j(t_k^j))-\bar{\eta}_{j,i}(t)}_{\text{dropout and hold error}}.
+    \label{eq:network-error-decomposition}
+\end{align}
+This decomposition is the bridge between the network mechanism and the formation-error stability proof.

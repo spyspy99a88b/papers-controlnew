@@ -1,0 +1,15 @@
+\section{Proof Details for Network Error Bound}
+\label{app:proof-network-error}
+
+This appendix is reserved for the detailed derivation of \eqref{eq:network-error-bound}. A recommended route is:
+\begin{enumerate}
+    \item Bound the sampling and delay term by using $\norm{\dot{\eta}_j}\leq \bar v_{\eta,j}$:
+    \begin{equation}
+        \norm{\eta_j(t)-\eta_j(t_k^j)}\leq \bar v_{\eta,j}(t-t_k^j).
+    \end{equation}
+    \item Bound the maximum age of cached information by combining the event-checking period $h$, the delay bound $\bar{\tau}$, and the consecutive-loss bound $\bar N_{\mathrm{loss}}$.
+    \item Insert the quantization bound $\mu_j\Delta_q$.
+    \item Propagate the resulting neighbor-cache error through the graph-weighted formation error in \eqref{eq:networked-formation-error}.
+\end{enumerate}
+
+Complete this appendix after the final trigger, cache, and signal-selection definitions are fixed.

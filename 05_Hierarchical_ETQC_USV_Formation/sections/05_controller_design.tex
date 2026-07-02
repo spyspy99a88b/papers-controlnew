@@ -1,0 +1,64 @@
+\section{Observer-Assisted Robust Controller Design}
+\label{sec:controller}
+
+\subsection{Virtual Formation Guidance}
+
+The networked formation error $\bar e_i$ in \eqref{eq:networked-formation-error} is used to construct a desired earth-fixed velocity or guidance vector. A generic guidance law can be written as
+\begin{equation}
+    \alpha_{\eta,i}= \dot{\eta}_{0,d} - K_{\eta,i}\bar e_i,
+    \label{eq:virtual-guidance}
+\end{equation}
+where $K_{\eta,i}>0$ and $\dot{\eta}_{0,d}$ denotes the leader-reference velocity available directly or through the latest received leader cache.
+
+For underactuated USVs, $\alpha_{\eta,i}$ is converted into desired surge speed and heading commands:
+\begin{align}
+    u_{d,i} &= \norm{\alpha_{p,i}}, \label{eq:desired-surge}\\
+    \psi_{d,i} &= \operatorname{atan2}(\alpha_{y,i},\alpha_{x,i}), \label{eq:desired-heading}
+\end{align}
+where $\alpha_{p,i}=[\alpha_{x,i},\alpha_{y,i}]\trans$ is the translational part of $\alpha_{\eta,i}$. The yaw-rate reference $r_{d,i}$ is obtained from a command filter or dynamic surface filter to avoid differentiating noisy networked signals.
+
+\subsection{ESO or Disturbance Observer}
+
+Let the compact velocity dynamics be rewritten as
+\begin{equation}
+    \dot{\nu}_i=f_i(\nu_i)+G_i\tau_i+\Delta_i,
+    \label{eq:compact-dynamics}
+\end{equation}
+where $\Delta_i$ collects unknown hydrodynamic terms, environmental disturbances, and model mismatch. An ESO-type module can be initialized as
+\begin{align}
+    \dot{\hat{\nu}}_i &= f_i(\nu_i)+G_i\tau_i+\hat{\Delta}_i+L_{1i}(\nu_i-\hat{\nu}_i), \label{eq:eso-state}\\
+    \dot{\hat{\Delta}}_i &= L_{2i}(\nu_i-\hat{\nu}_i), \label{eq:eso-disturbance}
+\end{align}
+where $L_{1i}$ and $L_{2i}$ are observer gains. The observer-estimation error is denoted by $\tilde{\Delta}_i=\Delta_i-\hat{\Delta}_i$.
+
+\begin{remark}
+The final manuscript should choose one observer family and keep notation consistent. If an ESO is used, specify the augmented-state dynamics. If a disturbance observer is used, specify the filter and error dynamics. Do not mix both names in the final theorem statements.
+\end{remark}
+
+\subsection{Robust Surge and Yaw Control}
+
+Define the filtered tracking errors
+\begin{align}
+    z_{u,i} &= u_i-u_{d,i},\\
+    z_{\psi,i} &= \psi_i-\psi_{d,i},\\
+    z_{r,i} &= r_i-r_{d,i}.
+\end{align}
+A placeholder robust control structure for the actuated channels is
+\begin{align}
+    \tau_{u,i} &= G_{u,i}^{-1}\left[-k_{u,i}z_{u,i}-\hat{\Delta}_{u,i}+\dot{u}_{d,i}+r_i v_i\right], \label{eq:surge-control}\\
+    \tau_{r,i} &= G_{r,i}^{-1}\left[-k_{r,i}z_{r,i}-k_{\psi,i}z_{\psi,i}-\hat{\Delta}_{r,i}+\dot{r}_{d,i}\right], \label{eq:yaw-control}
+\end{align}
+where $k_{u,i},k_{r,i},k_{\psi,i}>0$. The exact feedforward and coupling-cancellation terms must be adapted to the final USV model parameters.
+
+\subsection{Control-Layer Event Trigger}
+
+Let $\tau_i^\star(t)=[\tau_{u,i}^\star(t),\tau_{r,i}^\star(t)]\trans$ be the continuously computed control command from \eqref{eq:surge-control} and \eqref{eq:yaw-control}. The applied command is updated only when
+\begin{equation}
+    \norm{\tau_i^\star(t_\ell)-\tau_i(t_{m_i}^{\mathrm{last}})}^2
+    \geq \rho_i\norm{\tau_i^\star(t_\ell)}^2+\varepsilon_i,
+    \label{eq:control-trigger}
+\end{equation}
+where $\rho_i\in(0,1)$ and $\varepsilon_i>0$. Between two local triggering instants, the actuator holds the previous command:
+\begin{equation}
+    \tau_i(t)=\tau_i(t_{m_i}^{\mathrm{last}}).
+\end{equation}

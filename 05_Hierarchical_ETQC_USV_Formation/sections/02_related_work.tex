@@ -1,0 +1,24 @@
+\section{Related Work and Research Gap}
+\label{sec:related-work}
+
+\subsection{Event-Triggered Formation Control of Marine Vehicles}
+
+Event-triggered formation control for underactuated ASVs and USVs aims to reduce communication and computation while preserving tracking performance. A hierarchical event-triggered ASV framework provides a natural starting point for separating the coordination layer from the local control layer \cite{Automatica2026HierarchicalASV}. Distributed USV formation tracking with prescribed performance, collision-risk awareness, or limited communication ranges has also shown that event-triggered updates can be effective in marine scenarios \cite{Chen2022JSSCEventTriggeredUSV}.
+
+The remaining limitation is that many event-triggered marine-vehicle designs treat the network as reliable once an event has been generated. This paper instead treats the triggering instant, quantization operation, packet arrival, and receiver-side cache update as distinct parts of the closed loop.
+
+\subsection{Quantized and Networked Nonlinear Control}
+
+Quantized communication is essential when bandwidth or packet size is constrained. Recent USV formation studies have considered input and state quantization together with event-triggered coordination \cite{Ning2025TITSQuantizedUSV,Ma2024OceanEngineeringESOQuantizedUSV}. In a broader networked-control setting, periodic event-triggered quantized control has been studied for nonlinear systems subject to packet losses and large delays \cite{TAC2026PETQC}.
+
+The present manuscript aims to translate this networked-control mechanism into a formation-control protocol for underactuated USVs. The key adaptation is that each follower does not merely stabilize a local nonlinear system; it must compute a distributed formation error from stale, quantized, and occasionally missing neighbor information.
+
+\subsection{Observer-Based Robust USV Control}
+
+Underactuated USV control typically requires robust nonlinear design because unknown hydrodynamics and environmental disturbances enter the surge, sway, and yaw dynamics. Disturbance observers, extended state observers (ESOs), adaptive backstepping, and dynamic surface control are common choices. The standard 3-DOF model and marine-control notation follow the marine craft modeling literature \cite{Fossen2021Handbook}.
+
+This paper uses an ESO or disturbance observer as a modular lower-layer component. The observer is not treated as a standalone contribution; its role is to prevent network-induced errors and marine disturbances from dominating the formation-error dynamics.
+
+\subsection{Gap Statement}
+
+The literature suggests three partially connected lines: hierarchical event-triggered ASV formation, quantized event-triggered USV formation, and nonlinear networked control under packet losses and delays. A unified treatment for underactuated USV formation under quantized, delayed, and lossy communication remains insufficiently developed. This paper addresses that gap by embedding a packet-loss-and-delay-resilient quantized communication mechanism inside a hierarchical event-triggered robust formation-control framework.

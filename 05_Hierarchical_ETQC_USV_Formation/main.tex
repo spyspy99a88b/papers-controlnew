@@ -1,0 +1,79 @@
+\documentclass[10pt,journal]{IEEEtran}
+
+% ============================================================
+% Initial manuscript scaffold
+% Target default: IEEE Transactions style. For Automatica/Elsevier,
+% reuse the section files and switch to an elsarticle wrapper later.
+% ============================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\trans}{^{\mathrm T}}
+\newcommand{\ubar}{\bar{u}}
+\newcommand{\xbar}{\bar{x}}
+
+\title{Hierarchical Event-Triggered Robust Formation Control of Underactuated USVs Under Quantized, Delayed, and Lossy Communication}
+
+\author{Author~Name,
+        Coauthor~Name,
+        and~Coauthor~Name%
+\thanks{This work was supported in part by [funding source, grant number].}
+\thanks{The authors are with [Department], [Institution], [City], [Country] (e-mail: author@example.com).}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Underactuated unmanned surface vehicles, formation control, event-triggered control, quantized communication, packet losses, transmission delays, disturbance observer.
+\end{IEEEkeywords}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem_formulation}
+\input{sections/04_hierarchical_communication}
+\input{sections/05_controller_design}
+\input{sections/06_stability_analysis}
+\input{sections/07_simulation_studies}
+\input{sections/08_conclusion}
+\input{sections/09_declarations}
+
+\appendices
+\input{sections/app_a_proof_details}
+\input{sections/app_b_simulation_parameters}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

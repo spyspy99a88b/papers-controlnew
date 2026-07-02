@@ -1,0 +1,76 @@
+\section{Stability Analysis}
+\label{sec:stability}
+
+This section gives the planned proof structure. The detailed inequalities should be completed after the final controller and observer are fixed.
+
+\subsection{Boundedness of Network-Induced Errors}
+
+\begin{lemma}[Quantization error]
+Under Assumption 2, the quantization error satisfies
+\begin{equation}
+    \norm{q_{\mu_i}(s_i)-s_i}\leq \mu_i\Delta_q.
+\end{equation}
+If $\mu_i$ is bounded by $\bar{\mu}_i$, then the quantization error is bounded by $\bar{\mu}_i\Delta_q$.
+\end{lemma}
+
+\begin{lemma}[Cached neighbor-state error]
+Under Assumptions 2 and 3, if the transmitted signal and its derivative are bounded, then the cache reconstruction error $\tilde{\eta}_{j,i}$ is bounded by
+\begin{equation}
+    \norm{\tilde{\eta}_{j,i}(t)}
+    \leq c_{\tau}\bar{\tau}+c_q\bar{\mu}_j\Delta_q+c_{\ell}\bar N_{\mathrm{loss}}h,
+    \label{eq:network-error-bound}
+\end{equation}
+where $c_{\tau}$, $c_q$, and $c_{\ell}$ are positive constants depending on signal-rate bounds and graph weights.
+\end{lemma}
+
+\subsection{Closed-Loop Lyapunov Function}
+
+Let $z_i$ collect the position, heading, surge, and yaw tracking errors after the chosen backstepping or dynamic surface transformation. Consider the composite Lyapunov function
+\begin{equation}
+    V=\sum_{i=1}^{N}
+    \left(
+    \frac{1}{2}z_i\trans P_i z_i
+    +\frac{1}{2}\tilde{\Delta}_i\trans \Gamma_i^{-1}\tilde{\Delta}_i
+    \right)
+    +V_{\mathrm{net}},
+    \label{eq:lyapunov}
+\end{equation}
+where $P_i>0$, $\Gamma_i>0$, and $V_{\mathrm{net}}$ collects auxiliary terms introduced for event-triggering and network-cache errors if needed.
+
+\begin{theorem}[Uniform ultimate boundedness]
+Suppose Assumptions 1-4 hold. If the controller gains, observer gains, quantization density, and triggering parameters are selected such that the positive terms induced by the network and observer errors are dominated by the stabilizing terms, then all closed-loop signals are uniformly ultimately bounded. Moreover, the formation error satisfies
+\begin{equation}
+    \limsup_{t\to\infty}\sum_{i=1}^{N}\norm{e_i(t)}^2
+    \leq
+    \frac{1}{c}
+    \left(
+    \chi_q+\chi_{\tau}+\chi_{\mathrm{loss}}+\chi_d+\chi_{\sigma}
+    \right),
+    \label{eq:ultimate-bound}
+\end{equation}
+where $c>0$, and $\chi_q$, $\chi_{\tau}$, $\chi_{\mathrm{loss}}$, $\chi_d$, and $\chi_{\sigma}$ represent the effects of quantization, transmission delay, packet losses, disturbance-estimation error, and triggering thresholds, respectively.
+\end{theorem}
+
+\begin{IEEEproof}[Proof sketch]
+Using \eqref{eq:network-error-decomposition}, the networked formation error can be written as the ideal formation error plus bounded perturbations induced by quantization, delay, and packet holding. The observer error dynamics give a bounded $\tilde{\Delta}_i$ term under the chosen observer gains. Differentiating \eqref{eq:lyapunov} along the closed-loop trajectories yields
+\begin{equation}
+    \dot V \leq -cV+\chi_q+\chi_{\tau}+\chi_{\mathrm{loss}}+\chi_d+\chi_{\sigma}.
+\end{equation}
+Applying the comparison lemma gives
+\begin{equation}
+    V(t)\leq V(0)e^{-ct}
+    +\frac{\chi_q+\chi_{\tau}+\chi_{\mathrm{loss}}+\chi_d+\chi_{\sigma}}{c}
+    \left(1-e^{-ct}\right).
+\end{equation}
+Therefore, all signals included in $V$ are uniformly ultimately bounded and the final bound depends explicitly on communication and observer parameters. The exact constants should be derived once the final controller and observer equations are fixed.
+\end{IEEEproof}
+
+\subsection{Zeno-Free Property}
+
+\begin{theorem}[Zeno exclusion]
+The coordination-layer and control-layer event mechanisms in \eqref{eq:coordination-trigger} and \eqref{eq:control-trigger} are Zeno-free.
+\end{theorem}
+
+\begin{IEEEproof}
+Both event conditions are evaluated only at periodic checking instants $t_\ell=\ell h$ with $h>0$. Therefore, any two consecutive triggering instants are separated by at least one checking period, namely $t_{k+1}^i-t_k^i\geq h$. Thus, infinitely many events cannot occur in a finite time interval.
+\end{IEEEproof}

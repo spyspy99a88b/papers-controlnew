@@ -1,0 +1,65 @@
+\section{Problem Formulation}
+\label{sec:problem}
+
+\subsection{USV Dynamics}
+
+Consider a group of $N$ underactuated follower USVs indexed by $\mathcal{V}=\{1,\ldots,N\}$ and one virtual leader indexed by $0$. The standard 3-DOF kinematics and dynamics of follower $i$ are
+\begin{align}
+    \dot{\eta}_i &= R(\psi_i)\nu_i, \label{eq:kinematics}\\
+    M_i\dot{\nu}_i + C_i(\nu_i)\nu_i + D_i(\nu_i)\nu_i &= \tau_i + d_i, \label{eq:dynamics}
+\end{align}
+where $\eta_i=[x_i,y_i,\psi_i]\trans\in\R^3$ is the earth-fixed position and heading, $\nu_i=[u_i,v_i,r_i]\trans\in\R^3$ is the body-fixed velocity, and $R(\psi_i)$ is the rotation matrix from body-fixed to earth-fixed coordinates. The matrix $M_i$ is positive definite, $C_i(\nu_i)$ is the Coriolis and centripetal matrix, $D_i(\nu_i)$ is the damping matrix, and $d_i$ denotes lumped external disturbances and model uncertainties.
+
+The control input is
+\begin{equation}
+    \tau_i=[\tau_{u,i},0,\tau_{r,i}]\trans,
+    \label{eq:underactuated-input}
+\end{equation}
+where the absence of direct sway actuation makes the vessel underactuated.
+
+\subsection{Communication Graph}
+
+The communication topology is described by a directed graph $\G=(\mathcal{V},\mathcal{E},A)$, where $A=[a_{ij}]\in\R^{N\times N}$ is the weighted adjacency matrix. If follower $i$ can receive information from follower $j$, then $a_{ij}>0$; otherwise $a_{ij}=0$. The leader adjacency is denoted by $B=\diag(b_1,\ldots,b_N)$, where $b_i>0$ means follower $i$ can receive leader information.
+
+\begin{assumption}[Connectivity]
+The directed graph containing the leader node has at least one directed spanning tree rooted at the leader.
+\end{assumption}
+
+\subsection{Formation Objective}
+
+Let $\eta_0=[x_0,y_0,\psi_0]\trans$ be the leader state and let $\Delta_i=[\Delta x_i,\Delta y_i,\Delta\psi_i]\trans$ be the prescribed formation offset for follower $i$. Under ideal communication, a common distributed formation error is
+\begin{equation}
+    e_i = \sum_{j\in\N_i} a_{ij}\left[(\eta_i-\eta_j)-(\Delta_i-\Delta_j)\right]
+    + b_i\left[(\eta_i-\eta_0)-\Delta_i\right].
+    \label{eq:ideal-formation-error}
+\end{equation}
+
+In the considered network, follower $i$ uses the latest successfully received quantized neighbor state $\bar{\eta}_{j,i}(t)$, not the true $\eta_j(t)$. Therefore, the implementable formation error is
+\begin{align}
+    \bar e_i
+    &= \sum_{j\in\N_i} a_{ij}
+    \left[(\eta_i-\bar{\eta}_{j,i})-(\Delta_i-\Delta_j)\right] \nonumber\\
+    &\quad + b_i\left[(\eta_i-\bar{\eta}_{0,i})-\Delta_i\right].
+    \label{eq:networked-formation-error}
+\end{align}
+
+\subsection{Network and Disturbance Assumptions}
+
+\begin{assumption}[Quantization]
+For any transmitted signal $s$, the quantizer satisfies
+\begin{equation}
+    \norm{q_{\mu}(s)-s}\leq \mu\Delta_q,
+    \label{eq:quantization-bound}
+\end{equation}
+where $\mu>0$ is a scaling factor and $\Delta_q>0$ is the quantizer resolution bound.
+\end{assumption}
+
+\begin{assumption}[Losses and delays]
+For every triggered packet, the packet-arrival indicator $\gamma_k^i\in\{0,1\}$ satisfies $\gamma_k^i=1$ if the packet is successfully received and $\gamma_k^i=0$ otherwise. The transmission delay $\tau_k^i$ is bounded by $0\leq \tau_k^i\leq \bar{\tau}$. The maximum number of consecutive packet losses is bounded by $\bar N_{\mathrm{loss}}$.
+\end{assumption}
+
+\begin{assumption}[Disturbances]
+The lumped disturbance $d_i$ and its derivative are bounded. The exact upper bounds are unknown to the controller.
+\end{assumption}
+
+\textbf{Control objective:} design a hierarchical event-triggered quantized communication mechanism and an observer-assisted robust controller such that all closed-loop signals are uniformly ultimately bounded, the formation errors converge to a tunable neighborhood of the origin, and Zeno behavior is excluded.

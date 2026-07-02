@@ -1,0 +1,70 @@
+experiment_name: stress_test
+
+simulation:
+  T: 120.0
+  dt: 0.02
+  h: 0.1
+  seed: 20260702
+
+leader:
+  trajectory: s_curve
+  leader_velocity_mode: global_reference
+
+network:
+  p_loss: 0.15
+  tau_max: 0.3
+  max_consecutive_losses: 4
+  communication_mode: event_triggered
+  delay_compensation: predictor
+
+sweep:
+  p_loss_list: [0.0, 0.05, 0.15, 0.30, 0.40]
+  tau_max_list: [0.0, 0.1, 0.3, 0.5, 1.0]
+
+quantization:
+  use_state_quantization: true
+  use_input_quantization: false
+  delta_x: 0.05
+  delta_y: 0.05
+  delta_psi: 0.01
+  delta_u: 0.02
+  delta_v: 0.02
+  delta_r: 0.005
+  delta_tau_u: 0.5
+  delta_tau_r: 0.1
+
+event_trigger:
+  sigma: 0.03
+  epsilon: 1.0e-4
+
+control:
+  k_p: 0.55
+  k_u: 1.5
+  k_psi: 1.5
+  k_r: 1.2
+  k_psi2: 0.8
+  u_min: 0.05
+  u_max: 2.0
+  use_eso: true
+
+eso:
+  l1_u: 8.0
+  l2_u: 250.0
+  l1_r: 8.0
+  l2_r: 250.0
+
+usv:
+  m_u: 25.8
+  m_v: 33.8
+  m_r: 2.76
+  d_u: 12.0
+  d_v: 17.0
+  d_r: 0.5
+  tau_u_limit: 80.0
+  tau_r_limit: 30.0
+
+disturbance:
+  scale: 1.5
+
+plotting:
+  snapshot_period: 30.0

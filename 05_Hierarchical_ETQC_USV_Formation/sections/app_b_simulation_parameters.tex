@@ -1,0 +1,25 @@
+\section{Candidate Simulation Parameters}
+\label{app:simulation-parameters}
+
+\begin{table}[!h]
+\centering
+\caption{Initial simulation parameter placeholders}
+\label{tab:parameters}
+\begin{tabular}{ll}
+\toprule
+Parameter & Candidate value\\
+\midrule
+Simulation horizon & $T=300$ s or $400$ s\\
+Integration step & $0.01$ s\\
+Event-checking period & $h=0.05$ s or $0.1$ s\\
+Trigger threshold & $\sigma_i\in\{0.01,0.05,0.10,0.20\}$\\
+Absolute threshold & $\epsilon_i\in[10^{-3},10^{-2}]$\\
+Packet-loss probability & $p_{\mathrm{loss}}\in\{0,0.05,0.15,0.30\}$\\
+Maximum delay & $\bar{\tau}\in\{0.1,0.5,1.0\}$ s\\
+Maximum consecutive losses & $\bar N_{\mathrm{loss}}\in\{3,5\}$\\
+Position quantization & $\Delta_p=0.05$ m or $0.1$ m\\
+Heading quantization & $\Delta_{\psi}=0.5^\circ$ or $1^\circ$\\
+Velocity quantization & $\Delta_v=0.02$ m/s\\
+\bottomrule
+\end{tabular}
+\end{table}
